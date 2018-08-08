@@ -1,6 +1,10 @@
 RIALTO ETL Data Scratch Space
 -----------------------------
 
+Named Graphs
+------------
+Create one named graph per data source.
+
 Namespaces & Schemas
 ---------------------
 * RIALTO namespace base (not resolvable): http://sul.stanford.edu/rialto/
