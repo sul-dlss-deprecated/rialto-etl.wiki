@@ -101,50 +101,23 @@ Namespaces & Schemas
     * Advisor Role URI OBO.RO_0000052 Person URI
     * Advisee URI OBO.RO_0000053 Advisee Role URI
     * Advisee Role URI OBO.RO_0000052 Advisee URI
-* For keyword in $.keywords.keyword (with whitespace stripped):
-  * 
-                if keyword:
-                    keyword = keyword.strip()
-                    keyword = urllib.quote_plus(keyword.replace(" ", "_"))
-                    keyword_uri = concept_ns[keyword]
-                    graph.add( (keyword_uri, RDF.type, SKOS.Concept) )
-                    graph.add( (keyword_uri, RDFS.label, Literal(keyword)) )
-                    graph.add( (person_uri, VIVO.hasResearchArea, keyword_uri) )
-
-* organizations = profile_data.get("organizations")
-* primary_contact = profile_data.get("primaryContact")
-* employeeId = profile_data.get("universityId")
-* keywords = profile_data.get("keywords")
-
-
-* if organizations:
-            for org in organizations:
-                if org.get("organization"):
-                    if org.get("organization").get("label"):
-                        if org.get("organization").get("label").get("text"):
-                            org_id = org["organization"].get("label").get("text").replace(" ", "_")
-                            org_uri = org_ns[org_id]
-                            org_aff = org["affiliation"]
-                        else:
-                            org_id = org["organization"].get("label").get("html").replace(" ", "_")
-                            org_uri = org_ns[org_id]
-                            org_aff = org["affiliation"]
-
-                # Create Position URI
-* position_uri = position_ns[org_aff + "_" + org_id + "_" + str(person_id)]
-                graph.add( (person_uri, VIVO.relatedBy, position_uri) )
-                graph.add( (org_uri, VIVO.relatedBy, position_uri) )
-                graph.add( (position_uri, VIVO.relates, org_uri) )
-                graph.add( (position_uri, VIVO.relates, person_uri) )
-                graph.add( (position_uri, RDFS.label, Literal(org_aff)) )
-                graph.add( (position_uri, DCTERMS.date, Literal('unknown/2018-08')) )
-                graph.add( (position_uri, RDF.type, VIVO.Position) )
-                if primary_contact:
-                    if primary_contact.get("title"):
-                        graph.add( (position_uri, VIVO.hrJobTitle, Literal(primary_contact.get("title"))))
-
-* if primary_contact:
-            if primary_contact.get("email"):
-                graph.add( (person_uri, VCARD.hasEmail, Literal(primary_contact.get("email"))))
-
+* For keyword in $.keywords:
+  * Keyword URI: lookup in ?? (wikidata? lc subjects?) based on $.keywords.keyword (with whitespace stripped):
+  * Keyword URI RDF.type SKOS.Concept
+  * Keyword Label RDFS.label Literal ($.keywords.keyword)
+  * Person URI VIVO.hasResearchArea Keyword URI
+* For organization in $.organizations:
+  * Organization Label $.organizations.organization.label.text
+  * Organization URI: lookup for current organizations (from CAP) based on Label (or ID?)
+  * Organization ID: Retrieved from lookup for Organization URI
+  * Position URI: Positions namespace (context) + Affiliation + _ + Organization ID + "_" + Person ID
+  * Position URI RDF.type VIVO.Position
+  * Person URI VIVO.relatedBy Position URI
+  * Organization URI VIVO.relatedBy Position URI
+  * Position URI VIVO.relates Organization URI
+  * Position URI VIVO.relates Person URI
+  * Position URI RDFS.label $.organizations.organization.affiliation (Literal)
+  * Position URI DCTERMS.date "unknown/2018-08" (Literal) (presuming this is current position)
+  * Position URI VIVO.hrJobTitle $.primaryContact.title
+* Person URI VCARD.hasEmail $.primaryContact.email
             
