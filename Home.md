@@ -63,7 +63,7 @@ Namespaces & Schemas
   * Ignoring $.affiliations.capRegistry & $.affiliations.capOther at present
 * Person Biograph: Person URI VIVO.overview $.bio.text (Literal)
 * Person address: if $.contacts.type == "academic":
-  * Person Address URI: RIALTO Address NS (contexts) + $.contacts.address (Literal) + $.contacts.zip (Literal) (encode or replace spaces or other bad characters)
+  * Person Address URI: RIALTO Address NS (contexts) + person identifier
     * Person VCARD.hasAddress Person Address URI . 
     * Person Address URI RDF.type, VCARD.Address .
     * Person Address URI VCARD.street-address $.contacts.address (Literal) 
