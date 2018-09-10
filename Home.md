@@ -10,6 +10,7 @@ Namespaces & Schemas
 * RIALTO namespace base (not resolvable): http://sul.stanford.edu/rialto/
 * RIALTO Organization NS: `agents/orgs/`
 * RIALTO People NS: `agents/people/`
+* RIALTO Publication NS: `publications/`
 * Concept NS: `concepts/`
 * Grants NS: `grants/`
 * Context nodes:
