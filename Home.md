@@ -8,17 +8,17 @@ Create one named graph per data source.
 Namespaces & Schemas
 ---------------------
 * RIALTO namespace base (not resolvable): http://sul.stanford.edu/rialto/
-* RIALTO Organization NS: `agents/orgs/`
-* RIALTO People NS: `agents/people/`
-* RIALTO Publication NS: `publications/`
-* Concept NS: `concepts/`
+* Organizations NS: `agents/orgs/`
+* People NS: `agents/people/`
+* Publications NS: `publications/`
+* Concepts NS: `concepts/`
 * Grants NS: `grants/`
 * Context nodes:
-  * context/addresses/
-  * context/names/
-  * context/positions/
-  * context/relationships/
-  * context/roles/
+  * `context/addresses/`
+  * `context/names/`
+  * `context/positions/`
+  * `context/relationships/`
+  * `context/roles/`
 * External:
   * VIVO = Namespace("http://vivoweb.org/ontology/core#")
   * OBO = Namespace("http://purl.obolibrary.org/obo/")
