@@ -1,12 +1,11 @@
-RIALTO ETL Data Scratch Space
------------------------------
+# RIALTO ETL Data Scratch Space
 
-Named Graphs
-------------
+## Named Graphs
+
 Create one named graph per data source.
 
-Namespaces & Schemas
----------------------
+## Namespaces & Schemas
+
 * RIALTO namespace base (not resolvable): http://sul.stanford.edu/rialto/
 * Organizations NS: `agents/orgs/`
 * People NS: `agents/people/`
@@ -121,4 +120,88 @@ Namespaces & Schemas
   * Position URI DCTERMS.date "unknown/2018-08" (Literal) (presuming this is current position)
   * Position URI VIVO.hrJobTitle $.primaryContact.title
 * Person URI VCARD.hasEmail $.primaryContact.email
-            
+
+## Publications Mapping
+
+* Identifier == `$.UID` (string)
+* URI == RIALTO publication namespace + (md5-hashed) publication identifier
+* RDF type == map value of `$.static_data.fullrecord_metadata.normalized_doctypes.doctype` to document type mapping (see below)
+* Abstract == if value of `$.static_data.fullrecord_metadata.abstracts.abstract.abstract_text.count` is 1, grab `$.static_data.fullrecord_metadata.abstracts.abstract.abstract_text.p` (because string), else loop over `$.static_data.fullrecord_metadata.abstracts.abstract.abstract_text.p` (because array) and build up a string using concatenation (in array order)
+* DOI == `$.dynamic_data.cluster_related.identifiers.identifier[?(@.type=='doi')].value`. failing that, `$.dynamic_data.cluster_related.identifiers.identifier[?(@.type=='xref_doi')].value`
+* Title == `$.static_data.summary.titles.title[?(@.type=='item')].content`
+* Date of Creation == `$.static_data.summary.pub_info.sortdate`
+* Identifier == `$.dynamic_data.cluster_related.identifiers.identifier[*].value`
+* Journal issue == `$.static_data.summary.titles.title[?(@.type=='source')].content`
+* Publisher == `$.static_data.summary.publishers.publisher.names.name.display_name`
+
+* Sponsor == TBD, requires knowledge of agent URIs
+* Subject == TBD, requires knowledge of topic URIs
+* Funded by == TBD, requires integration with SeRA source data
+* Author == TBD, requires integration with Profiles source data
+  * Profiles-confirmed == TBD
+* Editor == TBD, requires integration with Profiles source data
+  * Profiles-confirmed == TBD
+
+* Same as == ???
+* Alternative title == ???
+* Cites == ???
+* Description == ???
+* Has instrument == ???
+* Link == ???
+
+### Document Type Mapping
+
+WoS document types are from https://images.webofknowledge.com/images/help/WOK/hs_document_types.html
+
+| WoS type | RIALTO type |
+|----------|-------------|
+| Abstract | http://vivoweb.org/ontology/core#Abstract |
+| Article | http://purl.org/ontology/bibo/Article |
+| Book | http://purl.org/ontology/bibo/Book |
+| Data Set | http://vivoweb.org/ontology/core#Dataset |
+| Patent | http://purl.org/ontology/bibo/Patent |
+| Report | http://purl.org/ontology/bibo/Report |
+| Standard | http://purl.org/ontology/bibo/Standard |
+| Thesis/Dissertation | http://purl.org/ontology/bibo/Thesis |
+| Other | http://purl.org/ontology/bibo/Document |
+
+#### Unmapped WoS Types
+
+Map to http://purl.org/ontology/bibo/Document if nothing better?
+
+* Art and Literature
+* Bibliography
+* Biography
+* Case Report
+* Clinical Trial
+* Correction
+* Data Paper
+* Data Study
+* Editorial
+* Government Publication
+* Legislation
+* Letter
+* Meeting
+* News
+* Reference Material
+* Repository
+* Retracted Publication
+* Retraction
+* Review
+
+#### Unrepresented RIALTO Publication Types
+
+* Case Study
+* Catalog
+* Clinical Guideline
+* Conference Poster
+* Manual
+* Manuscript
+* Research Proposal
+* Score
+* Screenplay
+* Slideshow
+* Speech
+* Translation
+* Webpage
+* Working paper
