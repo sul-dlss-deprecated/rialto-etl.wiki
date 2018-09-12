@@ -121,7 +121,7 @@ Create one named graph per data source.
   * Position URI VIVO.hrJobTitle $.primaryContact.title
 * Person URI VCARD.hasEmail $.primaryContact.email
 
-## Publications Mapping
+## Publications (WoS/Web of Science) Mapping
 
 * Identifier == `$.UID` (string)
 * URI == RIALTO publication namespace + (md5-hashed) publication identifier
