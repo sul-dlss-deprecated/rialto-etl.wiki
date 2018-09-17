@@ -1,4 +1,4 @@
-# RIALTO ETL Data Scratch Space
+# RIALTO ETL Data Mapping
 
 ## Named Graphs
 
@@ -24,7 +24,7 @@ Create one named graph per data source.
   * VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
   * RDF, FOAF, SKOS, RDFS, DCTERMS
 
-## Organizations (CAP) mapping
+## Organizations (Profiles) mapping
 
 * Organization Identifier == $.alias (string)
 * RDF.type == FOAF.Agent, FOAF.Organization
@@ -120,6 +120,10 @@ Create one named graph per data source.
   * Position URI DCTERMS.date "unknown/2018-08" (Literal) (presuming this is current position)
   * Position URI VIVO.hrJobTitle $.primaryContact.title
 * Person URI VCARD.hasEmail $.primaryContact.email
+
+## Grants (SeRA) Mapping
+
+TBD
 
 ## Publications (WoS/Web of Science) Mapping
 
