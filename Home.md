@@ -133,9 +133,9 @@ Create one named graph per data source.
 * Identifier == `$.dynamic_data.cluster_related.identifiers.identifier[*].value`
 * Journal issue == `$.static_data.summary.titles.title[?(@.type=='source')].content`
 * Publisher == `$.static_data.summary.publishers.publisher.names.name.display_name`
+* Subject == Send strings from `.static_data.fullrecord_metadata.category_info.subjects.subject[?(@.ascatype=='extended')].content` along with a string representing the source (Web of Science) to the RIALTO entity resolver, and use the returned URIs
 
 * Sponsor == TBD, requires knowledge of agent URIs
-* Subject == TBD, requires knowledge of topic URIs
 * Funded by == TBD, requires integration with SeRA source data
 * Author == TBD, requires integration with Profiles source data
   * Profiles-confirmed == TBD
