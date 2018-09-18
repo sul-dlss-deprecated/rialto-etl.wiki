@@ -1,3 +1,5 @@
+1. Get the Public DNS entry for the bastion host from: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:sort=instanceId
+1. Set up a tunnel to neptune: `ssh -i ~/.ssh/rialto.pem -L 9999:rialto-dev.clqwjadk8neo.us-west-2.neptune.amazonaws.com:8182 -N ec2-user@<bastion host>`
 1. Extract, Transform, Load - Organizations from Profiles
 1. Extract, Transform, Load - People from Profiles -- Can we link organizations to people here.  Are the organizations here matchable to the organizations from step 1?
 1. Transform the extract from Step 2 into data to be used by steps 4 & 5. (URI, First Name, Last Name, SunetID)
