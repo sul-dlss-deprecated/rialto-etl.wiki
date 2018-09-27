@@ -138,8 +138,8 @@ TBD
 * Journal issue == `$.static_data.summary.titles.title[?(@.type=='source')].content`
 * Publisher == `$.static_data.summary.publishers.publisher.names.name.display_name`
 * Subject == Send strings from `$.static_data.fullrecord_metadata.category_info.subjects.subject[?(@.ascatype=='extended')].content` along with a string representing the source (Web of Science) to the RIALTO entity resolver, and use the returned URIs
+* Sponsor == Send grant ID strings from `$.static_data.fullrecord_metadata.fund_ack.grant.grant_ids.grant_id` to the RIALTO entity resolver. **Note** that the `.grant` node may be either an object or an array, and the `grant_id` node may be either a string or an array. (There are four different possibilities that your JSON Path will need to accommodate.) Use the returned URIs, or create new ones
 
-* Sponsor == TBD, requires knowledge of agent URIs
 * Funded by == TBD, requires integration with SeRA source data
 * Author == TBD, requires integration with Profiles source data
   * Profiles-confirmed == TBD
