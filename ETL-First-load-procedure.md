@@ -13,7 +13,6 @@
 1. Iterate over all the people in the data created in the CSV step and for each, Extract, Transform, Load Grant data from SeRA - People who do not have SunetIDs will not have their grants imported. (TODO: use grants CLI)
 1. Iterate over all the people in the data created in the CSV step and for each, Extract, Transform, Load Publication data from WOS - This will create new coauthors and link the publication to the authors, create new topics and link them, and link the publication to the grant. (TODO: use publications CLI)
 
-
-Concerns for subsequent loads.
+# Concerns for subsequent loads.
 
 1. Querying the data-store for people will get people who have been historically affiliated, which will be more people than we care to update (due to time to load). We may want to re-query Profiles for "current people" or we could mark "inactive" people?
