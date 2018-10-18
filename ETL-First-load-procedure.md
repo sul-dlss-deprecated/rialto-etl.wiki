@@ -8,10 +8,10 @@
    1. [Run the organization ETL steps](https://github.com/sul-dlss-labs/rialto-etl#pipeline-to-ingest-organizations-into-rialto-core)
 1. Extract, Transform, Load - Researchers from Profiles
    1. [Run the researcher ETL steps](https://github.com/sul-dlss-labs/rialto-etl#pipeline-to-harvest-researchers-from-stanford-profiles-api)
-1. Transform the extract from Step 2 into CSV data to be used by the publication and grant steps coming next. (with headers for `URI`, `First Name`, `Last Name`, and `SunetID`)
-   1. `exe/transform call StanfordPeopleList -i researchers.ndj > researchers.csv`
-1. Iterate over all the people in the data created in the CSV step and for each, Extract, Transform, Load Grant data from SeRA - People who do not have SunetIDs will not have their grants imported. (TODO: use grants CLI)
-1. Iterate over all the people in the data created in the CSV step and for each, Extract, Transform, Load Publication data from WOS - This will create new coauthors and link the publication to the authors, create new topics and link them, and link the publication to the grant. (TODO: use publications CLI)
+1. Extract, Transform, Load - Grants from SeRA
+   1. Using the `researchers.ndj` file from the researchers extract step above, [run the grant ETL steps](https://github.com/sul-dlss-labs/rialto-etl#pipeline-to-harvest-grants-from-stanford-sera-api). Note that researchers without SUNet IDs will not have their grants imported.
+1. Extract, Transform, Load - Publications from Web of Science
+   1. Using the `researchers.ndj` file from the researchers extract step above, [run the publications ETL steps](https://github.com/sul-dlss-labs/rialto-etl#pipeline-to-harvest-publications-from-web-of-science). This process will create new co-authors, link publications to authors, create new topics, link topics to publications, and link publications to grants.
 
 # Concerns for subsequent loads.
 
